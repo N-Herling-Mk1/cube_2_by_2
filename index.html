@@ -1,0 +1,89 @@
+<!-- File: index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2x2 Rubik's Cube</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Move Tracker (top-left) -->
+  <div id="moveTracker"></div>
+
+  <!-- Controls Panel (bottom-left) -->
+  <div id="controls">
+    <button id="toggleRotationBtn">Start Free Rotation</button>
+    <button id="resetCubeBtn">Reset Cube</button>
+    <button id="snapCubeBtn">Snap Cube</button>
+
+    <div>
+      <label for="rotateX">Rotate X:</label>
+      <input type="range" id="rotateX" min="0" max="360" value="0" />
+    </div>
+    <div>
+      <label for="rotateY">Rotate Y:</label>
+      <input type="range" id="rotateY" min="0" max="360" value="0" />
+    </div>
+    <div>
+      <label for="rotateZ">Rotate Z:</label>
+      <input type="range" id="rotateZ" min="0" max="360" value="0" />
+    </div>
+  </div>
+
+  <!-- Session Control Panel (bottom-center) -->
+  <div id="sessionControls" style="
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1002;
+    background: #222;
+    padding: 10px 20px;
+    border-radius: 8px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.7);
+  ">
+    <button id="startRecordBtn">Start Recording Session</button>
+    <button id="stopRecordBtn" disabled>Stop Recording Session</button>
+    <button id="loadSessionBtn">Load Session</button>
+    <!-- Playback speed input -->
+    <label for="playbackSpeed" style="color: #eee; font-size: 0.9rem;">Playback speed (ms/move):</label>
+    <input type="number" id="playbackSpeed" min="100" max="5000" step="100" value="1000" style="width: 80px;"/>
+    <!-- New button for debug popup -->
+    <button id="toggleDebugWindowBtn">Toggle Debug Window</button>
+  </div>
+
+  <!-- Rotation Legend (bottom-right) -->
+  <div id="legend">
+    <h3>Rotation Legend</h3>
+    <ul>
+      <li><b>R</b> - Right</li>
+      <li><b>L</b> - Left</li>
+      <li><b>U</b> - Up</li>
+      <li><b>D</b> - Down</li>
+      <li><b>F</b> - Front</li>
+      <li><b>B</b> - Back</li>
+      <li><b>Shift</b> - Counter-clockwise</li>
+    </ul>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="modal hidden">
+    <div class="modal-content">
+      <p>Are you sure you want to reset the cube?</p>
+      <div class="modal-buttons">
+        <button id="confirmResetYes">Yes</button>
+        <button id="confirmResetNo">No</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Load JS Modules -->
+  <script type="module" src="./moveTracker.js"></script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

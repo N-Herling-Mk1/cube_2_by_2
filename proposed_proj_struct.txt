@@ -1,0 +1,15 @@
+/project-root
+│
+├── index.html
+├── styles.css
+├── settings.json
+│
+├── main.js                ← Main entry point (scene setup, animation)
+├── cubeLogic.js           ← 💥 Refactor this for 2x2 + add state-tracking
+├── controls.js            ← Controls stay mostly unchanged
+├── moveTracker.js
+├── snapGrid.js
+├── adjacencyGraph.js
+├── utils/
+│   ├── statePrinter.js    ← 🆕 New: logic to print/export cube state
+│   └── constants.js       ← Optional: shared constants like color codes, face order
